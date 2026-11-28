@@ -32,7 +32,7 @@ photoViewport.addEventListener('pointerup',stopPan);photoViewport.addEventListen
 function syncFullscreen(){const full=document.fullscreenElement===photoViewer||photoViewer.classList.contains('is-expanded');fullscreenButton.setAttribute('aria-pressed',String(full));fullscreenButton.setAttribute('aria-label',full?'სრული ეკრანიდან გამოსვლა':'სრული ეკრანი');paintPan();}
 fullscreenButton.addEventListener('click',async()=>{try{if(document.fullscreenElement===photoViewer)await document.exitFullscreen();else if(photoViewer.classList.contains('is-expanded'))photoViewer.classList.remove('is-expanded');else if(photoViewer.requestFullscreen&&document.fullscreenEnabled)await photoViewer.requestFullscreen();else photoViewer.classList.add('is-expanded');}catch{photoViewer.classList.toggle('is-expanded');}syncFullscreen();});
 document.addEventListener('fullscreenchange',syncFullscreen);window.addEventListener('resize',paintPan);
-function renderPhotoThumbs(){photoThumbs.replaceChildren();viewerPhotos.forEach((photo,i)=>{const button=document.createElement('button');button.type='button';button.className='photo-thumbnail';button.setAttribute('aria-label','ფოტო '+(i+1)+' — '+photo.alt);const image=document.createElement('img');image.src=photo.src;image.alt='';image.loading='lazy';button.append(image);button.addEventListener('click',()=>showViewerPhoto(i));photoThumbs.append(button);});photoThumbs.hidden=viewerPhotos.length<2;}
+function renderPhotoThumbs(){photoThumbs.replaceChildren();viewerPhotos.forEach((photo,i)=>{const button=document.createElement('button');button.type='button';button.className='photo-thumbnail';button.setAttribute('aria-label','ფოტო '+(i+1)+' - '+photo.alt);const image=document.createElement('img');image.src=photo.src;image.alt='';image.loading='lazy';button.append(image);button.addEventListener('click',()=>showViewerPhoto(i));photoThumbs.append(button);});photoThumbs.hidden=viewerPhotos.length<2;}
 async function showViewerPhoto(index) {
  if(!viewerPhotos.length||photoClosing)return;
  const version=++photoTransitionVersion;photoTransition?.cancel();resetPhotoZoom();
@@ -43,7 +43,7 @@ async function showViewerPhoto(index) {
  photoViewer.querySelector('.photo-counter').textContent=(viewerIndex+1)+' / '+viewerPhotos.length;
  photoViewer.querySelectorAll('.photo-prev,.photo-next').forEach(button=>button.hidden=viewerPhotos.length<2);
  const preload=new Image();preload.src=photo.src;
- try{await preload.decode();}catch{if(version===photoTransitionVersion){photoViewer.classList.remove('is-loading');photoLoading.textContent='ფოტო ვერ ჩაიტვირთა — სცადე სხვა კადრი';}return;}
+ try{await preload.decode();}catch{if(version===photoTransitionVersion){photoViewer.classList.remove('is-loading');photoLoading.textContent='ფოტო ვერ ჩაიტვირთა - სცადე სხვა კადრი';}return;}
  if(version!==photoTransitionVersion||!photoViewer.open)return;
  enlargedPhoto.src=photo.src;enlargedPhoto.alt=photo.alt;
  photoViewer.querySelector('.photo-viewer-caption').textContent=photo.alt;
@@ -92,14 +92,14 @@ document.querySelectorAll('.real-project-photo').forEach(frame => {
   if (!image || frame.closest('a,button')) return;
   const button = document.createElement('button');
   button.className = 'photo-zoom-trigger';
-  button.setAttribute('aria-label', `${image.alt || 'ფოტო'} — გადიდება`);
+  button.setAttribute('aria-label', `${image.alt || 'ფოტო'} - გადიდება`);
   button.setAttribute('aria-haspopup', 'dialog');
   image.replaceWith(button); button.append(image);
 });
 document.querySelectorAll('.project-gallery a').forEach(link => {
   link.removeAttribute('target');
   link.setAttribute('aria-haspopup', 'dialog');
-  link.setAttribute('aria-label', `${link.querySelector('img')?.alt || 'ფოტო'} — გადიდება`);
+  link.setAttribute('aria-label', `${link.querySelector('img')?.alt || 'ფოტო'} - გადიდება`);
 });
 document.addEventListener('click', event => {
   const trigger = event.target.closest('.photo-zoom-trigger,.project-gallery a');
@@ -190,7 +190,7 @@ const stories = {
   ]},
   egg: {tag:'RoboSpark / ჩატარებული აქტივობა',title:'კვერცხის დაცვის გამოწვევა',paragraphs:[
     'ამოცანა მარტივი იყო: მოსწავლეებს უნდა მოეფიქრებინათ, როგორ დაეცვათ კვერცხი მეორე სართულიდან ჩამოგდებისას. დამცავი კონსტრუქციისა და მასალების არჩევა თავად მონაწილეებს ევალებოდათ.',
-    'აქტივობის შედეგად ყველა კვერცხი უვნებლად გადარჩა. თუმცა მთავარი მხოლოდ წარმატებული დაშვება არ ყოფილა — მოსწავლეებმა იდეის შექმნისა და გამოცდის პროცესი გაიარეს.',
+    'აქტივობის შედეგად ყველა კვერცხი უვნებლად გადარჩა. თუმცა მთავარი მხოლოდ წარმატებული დაშვება არ ყოფილა - მოსწავლეებმა იდეის შექმნისა და გამოცდის პროცესი გაიარეს.',
     'შემდეგი ნაბიჯი რეფლექსიაა: რატომ იმუშავა კონსტრუქციამ? რა როლი ჰქონდა მასალებსა და გუნდურ მუშაობას? რას შეცვლიდნენ ახალ ცდაზე?'
   ]},
   bell: {tag:'ელექტრონიკა / პროექტი მუშავდება',title:'სკოლის ზარის სისტემა',paragraphs:[
@@ -511,7 +511,7 @@ document.querySelectorAll('.project-meta > span').forEach(status => {
     button.href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(projectURL);
     button.target='_blank';button.rel='noopener noreferrer';
     button.innerHTML=icon+'<span>Facebook-ზე გაზიარება</span>';
-    button.setAttribute('aria-label',title+' — Facebook-ზე გაზიარება (ახალ ჩანართში)');
+    button.setAttribute('aria-label',title+' - Facebook-ზე გაზიარება (ახალ ჩანართში)');
     container.append(button);
   }
   document.querySelectorAll('.project-card').forEach(card=>{
@@ -568,7 +568,7 @@ document.querySelectorAll('.robo-card-logo,.robo-hero-logo').forEach(logo=>{
   const wrapper=document.createElement('span');wrapper.className=logo.classList.contains('robo-card-logo')?'robo-logo-motion robo-logo-small':'robo-logo-motion robo-logo-large';
   wrapper.tabIndex=0;wrapper.setAttribute('aria-label',logo.alt);
   logo.replaceWith(wrapper);wrapper.append(logo);
-  wrapper.setAttribute('role','button');wrapper.setAttribute('aria-label',logo.alt+' — ანტენის ნაპერწკლები');
+  wrapper.setAttribute('role','button');wrapper.setAttribute('aria-label',logo.alt+' - ანტენის ნაპერწკლები');
   const head=document.createElement('span');head.className='robo-moving-head';head.setAttribute('aria-hidden','true');
   const headImage=logo.cloneNode();headImage.removeAttribute('class');headImage.alt='';head.append(headImage);wrapper.append(head);
   logo.classList.add('robo-static-wordmark');
