@@ -1,5 +1,21 @@
 [
   {
+    "id": "steam-regional-exhibition",
+    "title": "STEAM ფორუმის რეგიონული გამოფენა - BellSync და Smart Parking",
+    "date": "2026-12-02",
+    "club": "STEAM",
+    "summary": "ზუგდიდის №5 საჯარო სკოლის STEAM კლუბის მოსწავლეებმა რეგიონულ გამოფენაზე ავტომატიზებული სასკოლო ზარისა და პარკინგის მართვის სისტემები წარადგინეს.",
+    "text": "STEAM ფორუმის რეგიონული გამოფენა და ჩვენი სკოლის ორი პროექტი! \nზუგდიდის N5 საჯარო სკოლის STEAM კლუბის მოსწავლეებმა რეგიონულ გამოფენაზე ორი პროექტი წარადგინეს:\n BellSync - ავტომატიზებული სასკოლო ზარის სისტემა.\n Smart Parking - პარკინგის მართვის სისტემა.\n გამოიწერეთ ჩვენი გვერდი, რათა არ გამოგრჩეთ STEAM სამყაროს საინტერესო სიახლეები, პროექტები და შესაძლებლობები! \n#STEAM #STEMEducation #Innovation #Robotics #StudentsInSTEM",
+    "source": "https://www.facebook.com/permalink.php?story_fbid=pfbid02LuMo5UKVrRLzUSNHJ9nnQ4Xre3EsUD5dj9WUp3QbSRzA5rRm1oNrXW8MCLzec1cDl&id=61594725177409",
+    "images": [
+      "assets/news/steam-regional-exhibition-1.webp",
+      "assets/news/steam-regional-exhibition-2.webp",
+      "assets/news/steam-regional-exhibition-3.webp",
+      "assets/news/steam-regional-exhibition-4.webp",
+      "assets/news/steam-regional-exhibition-5.webp"
+    ]
+  },
+  {
     "id": "makecode-first-game",
     "title": "პირველი თამაში რობოტიკის კლუბში - MakeCode Arcade",
     "date": "2026-11-17",
